@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snap Tap</title><style>/*STYLE*/</style></head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.25M8.5 9h.25M12 9h.25M15.5 9h.25M19 9h.25M5 12h.25M8.5 12h.25M12 12h.25M15.5 12h.25M19 12h.25M8 15h8"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+<symbol id="usb" viewBox="0 0 24 24"><path d="M12 18V3m-3 3 3-4 3 4m-3 11-6-5v-2m6 4 6-4V8"/><circle cx="6" cy="9" r="1.3"/><circle cx="12" cy="20" r="2"/><rect x="16.6" y="5.6" height="2.8" width="2.8"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M4 3h12l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 0v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 13-13 5 5-13 13-6 1zM14 5l5 5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3v.1"/></symbol>
+</defs></svg>
+<header>
+  <div class="pywebview-drag-region brand"><svg viewBox="0 0 36 28" class="logo"><path d="M0 25 12 3h8L8 25zm15 0L27 3h8L23 25z"/></svg>Snap Tap<span>RP2040</span></div>
+  <button id="status"><svg><use href="#usb"/></svg><span id="connection">Поиск платы</span></button>
+  <button class="icon" id="helpButton" title="Подключение и прошивка"><svg><use href="#help"/></svg></button>
+  <i></i><button class="icon" id="min" title="Свернуть"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button class="icon" id="close" title="Закрыть"><svg><use href="#x"/></svg></button>
+</header>
+<main>
+  <section id="visual">
+    <div class="row"><h2><svg><use href="#keyboard"/></svg>Клавиатура</h2>
+      <div class="legend"><span id="legendPairs">SOCD</span><span id="legendBind">Горячая клавиша</span></div>
+    </div>
+    <div id="boardWrap"><div id="board" aria-label="Клавиатура TKL"></div></div>
+  </section>
+  <div class="controls">
+    <section>
+      <div class="row"><h2><svg><use href="#swap"/></svg>Snap Tap</h2>
+        <button id="enabled" class="switch" role="switch" aria-label="Включать Snap Tap при старте"></button>
+      </div>
+      <p>Приоритет последней нажатой клавиши</p>
+      <div class="row bottom"><div class="pair"><kbd>A</kbd><b>+</b><kbd>D</kbd></div><div class="pair" id="ws"><kbd>W</kbd><b>+</b><kbd>S</kbd></div><button id="vertical" class="switch small" role="switch" aria-label="Добавить W и S"></button></div>
+    </section>
+    <section>
+      <div class="row"><h2><svg><use href="#bolt"/></svg>Горячая клавиша</h2></div>
+      <p id="explain">Переключает Snap Tap на самой плате</p>
+      <div class="bottom bindRow"><button id="bind"><span id="bindText">F8</span><svg><use href="#edit"/></svg></button><button id="clear" title="Убрать назначение"><svg><use href="#x"/></svg></button></div>
+    </section>
+  </div>
+</main>
+<footer><div><strong id="summary"></strong><div id="hint" role="status"></div></div>
+  <button id="commit" class="primary"><svg><use href="#save"/></svg><span id="action">Сохранить в память устройства</span></button>
+</footer>
+<dialog><h2 id="title"></h2><div id="details"></div><div class="buttons"><button id="cancel">Закрыть</button><button class="primary" id="confirm"></button></div></dialog>
+<script>(()=>{
+/*SCRIPT*/
+})();</script></body></html>
